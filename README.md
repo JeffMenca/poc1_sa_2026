@@ -11,7 +11,7 @@ packages/shared Tipos compartidos (el contrato entre ambos)
 infra           docker compose: Postgres + 2 instancias de API + nginx como balanceador
 ```
 
-Video explicativo: [carpeta de Google Drive](https://drive.google.com/drive/folders/1T6vl_LkJxATX0ymDXNAbqmU72czZVgvY?usp=sharing).
+Video explicativo: [Google Drive](https://drive.google.com/file/d/1nzeh3ueE1SgC1ZuBD6PjyV9z2U0epVxx/view) · [YouTube](https://youtu.be/iGdLRryti58).
 
 ---
 
