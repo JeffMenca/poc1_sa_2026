@@ -1,0 +1,21 @@
+node_modules/
+.turbo/
+dist/
+.next/
+out/
+build/
+coverage/
+
+# env files — .env.example SI se versiona
+.env
+.env.local
+.env*.local
+
+*.log
+npm-debug.log*
+.DS_Store
+docs
+*.pem
+*.tsbuildinfo
+next-env.d.ts
+.vercel

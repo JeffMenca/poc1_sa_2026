@@ -1,0 +1,37 @@
+{
+  "name": "poc-auth-sesiones-vs-jwt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "POC comparativo: autenticacion Session-Based vs JWT (seguridad, escalabilidad, revocacion y UX)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "infra:up": "docker compose --env-file .env -f infra/docker-compose.yml up -d --build",
+    "infra:down": "docker compose --env-file .env -f infra/docker-compose.yml down",
+    "infra:reset": "docker compose --env-file .env -f infra/docker-compose.yml down -v && npm run infra:up",
+    "infra:logs": "docker compose --env-file .env -f infra/docker-compose.yml logs -f api-1 api-2",
+    "db:psql": "docker compose --env-file .env -f infra/docker-compose.yml exec postgres psql -U poc -d poc_auth",
+    "demo:scale-down": "docker compose --env-file .env -f infra/docker-compose.yml stop api-1",
+    "demo:scale-up": "docker compose --env-file .env -f infra/docker-compose.yml start api-1"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
+  },
+  "packageManager": "npm@11.16.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "sharp@0.34.5": true,
+    "unrs-resolver@1.12.2": true
+  }
+}

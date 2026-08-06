@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+:root {
+  --surface: #202124;
+  --surface-container: #28292c;
+  --surface-container-high: #303134;
+  --outline: #3c4043;
+  --outline-variant: #5f6368;
+  --on-surface: #e8eaed;
+  --on-surface-variant: #9aa0a6;
+  --primary: #8ab4f8;
+  --primary-hover: #aecbfa;
+  --primary-container: rgba(138, 180, 248, 0.16);
+  --error: #f28b82;
+  --error-container: rgba(242, 139, 130, 0.16);
+  --success: #81c995;
+  --success-container: rgba(129, 201, 149, 0.16);
+
+  /* Resaltado de código en la presentación. */
+  --code-keyword: #c58af9;
+  --code-string: #81c995;
+  --code-number: #fbbc05;
+  --code-comment: #7f8489;
+  --code-type: #8ab4f8;
+
+  --brand-blue: #4285f4;
+  --brand-red: #ea4335;
+  --brand-yellow: #fbbc05;
+  --brand-green: #34a853;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-container: var(--primary-container);
+  --color-error: var(--error);
+  --color-error-container: var(--error-container);
+  --color-success: var(--success);
+  --color-success-container: var(--success-container);
+  --color-code-keyword: var(--code-keyword);
+  --color-code-string: var(--code-string);
+  --color-code-number: var(--code-number);
+  --color-code-comment: var(--code-comment);
+  --color-code-type: var(--code-type);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-red: var(--brand-red);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-green: var(--brand-green);
+  --font-sans: var(--font-roboto);
+}
+
+body {
+  background: var(--surface);
+  color: var(--on-surface);
+}
+
+* {
+  scrollbar-color: var(--outline-variant) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.blob {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.16;
+}
+
+.blob-blue {
+  top: -16%;
+  left: -14%;
+  background: var(--brand-blue);
+  animation: drift-a 26s ease-in-out infinite;
+}
+
+.blob-red {
+  top: 4%;
+  right: -20%;
+  background: var(--brand-red);
+  animation: drift-b 32s ease-in-out infinite;
+}
+
+.blob-yellow {
+  bottom: -20%;
+  left: 16%;
+  background: var(--brand-yellow);
+  animation: drift-c 29s ease-in-out infinite;
+}
+
+.blob-green {
+  bottom: -14%;
+  right: 6%;
+  background: var(--brand-green);
+  animation: drift-d 35s ease-in-out infinite;
+}
+
+@keyframes drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(8vw, 6vh) scale(1.12); }
+}
+
+@keyframes drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-7vw, 8vh) scale(1.08); }
+}
+
+@keyframes drift-c {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6vw, -6vh) scale(1.15); }
+}
+
+@keyframes drift-d {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-5vw, -7vh) scale(1.1); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================================================================
+   Presentación (/presentacion)
+   Todo es CSS o SVG declarativo: los diagramas animan sin JavaScript, así que
+   funcionan igual en el render del servidor y no dependen de hidratación.
+   El bloque `prefers-reduced-motion` de arriba las desactiva todas.
+   =========================================================================== */
+
+/* Entrada escalonada. El retraso se pasa con la variable --d. */
+.aparece {
+  animation: aparece 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes aparece {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Barras que crecen desde la izquierda (comparación de magnitudes). */
+.crece-x {
+  transform-origin: left;
+  animation: crece-x 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes crece-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Trazado progresivo de una línea SVG. --largo = longitud del path. */
+.traza {
+  stroke-dasharray: var(--largo, 400);
+  animation: traza 0.9s ease-out both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes traza {
+  from { stroke-dashoffset: var(--largo, 400); }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Flujo continuo sobre una línea, para indicar tráfico en curso. */
+.flujo {
+  stroke-dasharray: 5 7;
+  animation: flujo 0.9s linear infinite;
+}
+
+@keyframes flujo {
+  to { stroke-dashoffset: -12; }
+}
+
+/* Halo que late, para marcar el elemento activo de un diagrama. */
+.late {
+  animation: late 2.4s ease-in-out infinite;
+}
+
+@keyframes late {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.12); }
+}
+
+/* Cursor del reloj en la línea de tiempo de revocación. */
+.avanza {
+  animation: avanza 6s linear infinite;
+}
+
+@keyframes avanza {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+/* ===========================================================================
+   Puntero de presentación (Shift+P)
+   =========================================================================== */
+
+.puntero-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  /* Nunca intercepta clics: solo acompaña al cursor real. */
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(138, 180, 248, 0.34) 0%,
+    rgba(138, 180, 248, 0.14) 55%,
+    transparent 70%
+  );
+  border: 2px solid rgba(138, 180, 248, 0.75);
+  box-shadow:
+    0 0 26px rgba(138, 180, 248, 0.45),
+    0 0 0 1px rgba(32, 33, 36, 0.5);
+  transition:
+    width 0.16s ease-out,
+    height 0.16s ease-out,
+    background 0.16s ease-out,
+    border-color 0.16s ease-out;
+}
+
+/* Al hacer clic el halo se contrae y se enciende: en el video se ve el momento
+   exacto del clic, que una grabación de pantalla normalmente no muestra. */
+.puntero-halo--activo {
+  width: 26px;
+  height: 26px;
+  border-color: var(--primary-hover);
+  background: radial-gradient(
+    circle,
+    rgba(174, 203, 250, 0.55) 0%,
+    rgba(174, 203, 250, 0.2) 60%,
+    transparent 72%
+  );
+  box-shadow: 0 0 30px rgba(174, 203, 250, 0.6);
+}
+
+/* Selección de texto legible sobre el tema oscuro: el azul por defecto del
+   navegador deja el texto casi ilegible al proyectar. */
+::selection {
+  background: rgba(138, 180, 248, 0.42);
+  color: #ffffff;
+}
+
+/* Cursores explícitos: en una demo conviene que se distinga a simple vista qué
+   es interactivo y qué es texto seleccionable. */
+button:not(:disabled),
+[role="radio"],
+a[href],
+label,
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+code,
+pre {
+  cursor: text;
+}
